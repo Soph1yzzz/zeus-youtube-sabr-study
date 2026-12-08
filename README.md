@@ -2,7 +2,7 @@
 
 [![Version](https://img.shields.io/badge/Version-2.1.3%20(Bilingual%20EN%2FJA)-0F172A)](#repository-structure)
 
-> 🌐 **Language**: **English** | [日本語 (`README.ja.md`)](README.ja.md)
+> 🌐 **Language**: **English** | [日本語](README.ja.md)
 [![Experiments](https://img.shields.io/badge/Controlled%20Experiments-16%20(N%3D110%20trials)-0284C7)](#statistical-summary)
 [![Reproducibility](https://img.shields.io/badge/Data--Driven%20Figures-5%2F5%20Zero--Hardcode-059669)](REPRODUCIBILITY.md)
 [![Ethics](https://img.shields.io/badge/Policy-Zero%20Ad--Impression%20Forgery-334155)](LIMITATIONS.md)
