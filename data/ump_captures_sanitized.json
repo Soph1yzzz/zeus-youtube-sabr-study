@@ -1,0 +1,763 @@
+{
+  "schema_version": "2.1.1",
+  "description": "Sanitized real 105-byte YouTube SABR/UMP control frames captured via CDP during Exp 11, Exp 11B, and Exp 13, decoded with scripts/ump_independent_decoder.py.",
+  "protocol_part_unification": {
+    "part_57": "SABR_CONTEXT_UPDATE (92 B payload; type=5, scope=4 CONTENT_ADS, send_by_default=true, write_policy=2)",
+    "part_67": "SNACKBAR_MESSAGE (2 B payload: 08 01 -> field_1=1)",
+    "part_35": "NEXT_REQUEST_POLICY (5 B payload: 20 <backoff_varint> 3a 00 -> field_4=backoff_time_ms)"
+  },
+  "cryptographic_epistemic_note": "The 37-byte trailing bytes in Part 57 value.field_2 consistently decompose structurally as 0x01 + 4-byte constant prefix d1dfcc96 + 32-byte high-entropy block. Because the server secret key is unknown, this is reported strictly as a structural observation, not a cryptographically verified HMAC/signature.",
+  "captures": [
+    {
+      "capture_id": "exp11_t1_baseline_4000ms",
+      "experiment_id": "2e60023119fac1f5e762b276b01f6d7c",
+      "body_id": "b2172122578767703750390482734653884201",
+      "arm": "seq_baseline_6x",
+      "trial_seq": 1,
+      "video_id": "Y_I_NOHVwzI",
+      "logged_in": false,
+      "ad_showing": 0,
+      "snackbar_events": 1,
+      "nav_to_playing_ms": 5847.1,
+      "ad_start_ms": null,
+      "content_start_ms": null,
+      "ad_duration_s": null,
+      "sanitization_note": "23-byte ephemeral server event ID (ei) replaced with ASCII placeholder 'REDACTED_EVENT_ID_23CHR' preserving exact 105-byte framing; all protocol tags, varints, scope=4 CONTENT_ADS, Part 67 (0801), Part 35 backoff_time_ms, and 37-byte opaque trailing block bytes are verbatim from live capture.",
+      "sanitized_ump_hex": "395c080510041a520a2708d083a5afa53410a01f1a1b0a1752454441435445445f4556454e545f49445f32334348521001122501d1dfcc96f98a391fa78975fff9e45b2f747e2c7fe9ecf3aab93a6ccefc898d19dc2c575228022001280243020801230520a01f3a00",
+      "decoded_ump": {
+        "total_bytes": 105,
+        "part_count": 3,
+        "state_classification": "GATED_BACKOFF",
+        "has_media": false,
+        "backoff_time_ms": 4000,
+        "parts": [
+          {
+            "part_id": 57,
+            "name": "SABR_CONTEXT_UPDATE",
+            "offset": 0,
+            "length": 92,
+            "truncated": false,
+            "payload_hex_preview": "080510041a520a2708d083a5afa53410a01f1a1b0a1752454441435445445f45",
+            "decoded_fields": [
+              {
+                "field": 1,
+                "wire_type": "varint",
+                "value": 5
+              },
+              {
+                "field": 2,
+                "wire_type": "varint",
+                "value": 4
+              },
+              {
+                "field": 3,
+                "wire_type": "bytes",
+                "length": 82,
+                "hex": "0a2708d083a5afa53410a01f1a1b0a1752454441435445445f4556454e545f49445f32334348521001122501d1dfcc96f98a391fa78975fff9e45b2f747e2c7fe9ecf3aab93a6ccefc898d19dc2c57522802",
+                "nested_fields": [
+                  {
+                    "field": 1,
+                    "wire_type": "bytes",
+                    "length": 39,
+                    "hex": "08d083a5afa53410a01f1a1b0a1752454441435445445f4556454e545f49445f32334348521001",
+                    "nested_fields": [
+                      {
+                        "field": 1,
+                        "wire_type": "varint",
+                        "value": 1796737679824
+                      },
+                      {
+                        "field": 2,
+                        "wire_type": "varint",
+                        "value": 4000
+                      },
+                      {
+                        "field": 3,
+                        "wire_type": "bytes",
+                        "length": 27,
+                        "hex": "0a1752454441435445445f4556454e545f49445f32334348521001",
+                        "nested_fields": [
+                          {
+                            "field": 1,
+                            "wire_type": "bytes",
+                            "length": 23,
+                            "hex": "52454441435445445f4556454e545f49445f3233434852",
+                            "ascii": "REDACTED_EVENT_ID_23CHR"
+                          },
+                          {
+                            "field": 2,
+                            "wire_type": "varint",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": 2,
+                    "wire_type": "bytes",
+                    "length": 37,
+                    "hex": "01d1dfcc96f98a391fa78975fff9e45b2f747e2c7fe9ecf3aab93a6ccefc898d19dc2c5752"
+                  },
+                  {
+                    "field": 5,
+                    "wire_type": "varint",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "field": 4,
+                "wire_type": "varint",
+                "value": 1
+              },
+              {
+                "field": 5,
+                "wire_type": "varint",
+                "value": 2
+              }
+            ],
+            "known_annotations": {
+              "context_type": 5,
+              "scope_raw": 4,
+              "scope_name": "CONTENT_ADS",
+              "context_payload_fields": {
+                "timestamp_ms": 1796737679824,
+                "duration_ms": 4000,
+                "event_id_ascii": "REDACTED_EVENT_ID_23CHR"
+              },
+              "trailing_37b_block_structural": {
+                "total_bytes": 37,
+                "leading_byte_hex": "01",
+                "next_4_bytes_hex": "d1dfcc96",
+                "remaining_32_bytes_hex": "f98a391fa78975fff9e45b2f747e2c7fe9ecf3aab93a6ccefc898d19dc2c5752",
+                "cryptographic_status": "unverified_opaque_block_structural_observation_only"
+              },
+              "send_by_default": true,
+              "write_policy": 2
+            }
+          },
+          {
+            "part_id": 67,
+            "name": "SNACKBAR_MESSAGE",
+            "offset": 94,
+            "length": 2,
+            "truncated": false,
+            "payload_hex_preview": "0801",
+            "decoded_fields": [
+              {
+                "field": 1,
+                "wire_type": "varint",
+                "value": 1
+              }
+            ],
+            "known_annotations": {
+              "message_id_varint": 1
+            }
+          },
+          {
+            "part_id": 35,
+            "name": "NEXT_REQUEST_POLICY",
+            "offset": 98,
+            "length": 5,
+            "truncated": false,
+            "payload_hex_preview": "20a01f3a00",
+            "decoded_fields": [
+              {
+                "field": 4,
+                "wire_type": "varint",
+                "value": 4000
+              },
+              {
+                "field": 7,
+                "wire_type": "bytes",
+                "length": 0,
+                "hex": ""
+              }
+            ],
+            "known_annotations": {
+              "backoff_time_ms": 4000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "capture_id": "exp11_t2_baseline_8800ms",
+      "experiment_id": "2e60023119fac1f5e762b276b01f6d7c",
+      "body_id": "b2172122586998907991147645754583738294",
+      "arm": "seq_baseline_6x",
+      "trial_seq": 2,
+      "video_id": "Y_I_NOHVwzI",
+      "logged_in": false,
+      "ad_showing": 0,
+      "snackbar_events": 1,
+      "nav_to_playing_ms": null,
+      "ad_start_ms": null,
+      "content_start_ms": null,
+      "ad_duration_s": null,
+      "sanitization_note": "23-byte ephemeral server event ID (ei) replaced with ASCII placeholder 'REDACTED_EVENT_ID_23CHR' preserving exact 105-byte framing; all protocol tags, varints, scope=4 CONTENT_ADS, Part 67 (0801), Part 35 backoff_time_ms, and 37-byte opaque trailing block bytes are verbatim from live capture.",
+      "sanitized_ump_hex": "395c080510041a520a2708b3bba5afa53410e0441a1b0a1752454441435445445f4556454e545f49445f32334348521001122501d1dfcc966c1b6d8eb3bb63fbd0816ec5a2a5b33cea3bc69ce9dfdda821fbc25d1e3ca08928022001280243020801230520e0443a00",
+      "decoded_ump": {
+        "total_bytes": 105,
+        "part_count": 3,
+        "state_classification": "GATED_BACKOFF",
+        "has_media": false,
+        "backoff_time_ms": 8800,
+        "parts": [
+          {
+            "part_id": 57,
+            "name": "SABR_CONTEXT_UPDATE",
+            "offset": 0,
+            "length": 92,
+            "truncated": false,
+            "payload_hex_preview": "080510041a520a2708b3bba5afa53410e0441a1b0a1752454441435445445f45",
+            "decoded_fields": [
+              {
+                "field": 1,
+                "wire_type": "varint",
+                "value": 5
+              },
+              {
+                "field": 2,
+                "wire_type": "varint",
+                "value": 4
+              },
+              {
+                "field": 3,
+                "wire_type": "bytes",
+                "length": 82,
+                "hex": "0a2708b3bba5afa53410e0441a1b0a1752454441435445445f4556454e545f49445f32334348521001122501d1dfcc966c1b6d8eb3bb63fbd0816ec5a2a5b33cea3bc69ce9dfdda821fbc25d1e3ca0892802",
+                "nested_fields": [
+                  {
+                    "field": 1,
+                    "wire_type": "bytes",
+                    "length": 39,
+                    "hex": "08b3bba5afa53410e0441a1b0a1752454441435445445f4556454e545f49445f32334348521001",
+                    "nested_fields": [
+                      {
+                        "field": 1,
+                        "wire_type": "varint",
+                        "value": 1796737686963
+                      },
+                      {
+                        "field": 2,
+                        "wire_type": "varint",
+                        "value": 8800
+                      },
+                      {
+                        "field": 3,
+                        "wire_type": "bytes",
+                        "length": 27,
+                        "hex": "0a1752454441435445445f4556454e545f49445f32334348521001",
+                        "nested_fields": [
+                          {
+                            "field": 1,
+                            "wire_type": "bytes",
+                            "length": 23,
+                            "hex": "52454441435445445f4556454e545f49445f3233434852",
+                            "ascii": "REDACTED_EVENT_ID_23CHR"
+                          },
+                          {
+                            "field": 2,
+                            "wire_type": "varint",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": 2,
+                    "wire_type": "bytes",
+                    "length": 37,
+                    "hex": "01d1dfcc966c1b6d8eb3bb63fbd0816ec5a2a5b33cea3bc69ce9dfdda821fbc25d1e3ca089"
+                  },
+                  {
+                    "field": 5,
+                    "wire_type": "varint",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "field": 4,
+                "wire_type": "varint",
+                "value": 1
+              },
+              {
+                "field": 5,
+                "wire_type": "varint",
+                "value": 2
+              }
+            ],
+            "known_annotations": {
+              "context_type": 5,
+              "scope_raw": 4,
+              "scope_name": "CONTENT_ADS",
+              "context_payload_fields": {
+                "timestamp_ms": 1796737686963,
+                "duration_ms": 8800,
+                "event_id_ascii": "REDACTED_EVENT_ID_23CHR"
+              },
+              "trailing_37b_block_structural": {
+                "total_bytes": 37,
+                "leading_byte_hex": "01",
+                "next_4_bytes_hex": "d1dfcc96",
+                "remaining_32_bytes_hex": "6c1b6d8eb3bb63fbd0816ec5a2a5b33cea3bc69ce9dfdda821fbc25d1e3ca089",
+                "cryptographic_status": "unverified_opaque_block_structural_observation_only"
+              },
+              "send_by_default": true,
+              "write_policy": 2
+            }
+          },
+          {
+            "part_id": 67,
+            "name": "SNACKBAR_MESSAGE",
+            "offset": 94,
+            "length": 2,
+            "truncated": false,
+            "payload_hex_preview": "0801",
+            "decoded_fields": [
+              {
+                "field": 1,
+                "wire_type": "varint",
+                "value": 1
+              }
+            ],
+            "known_annotations": {
+              "message_id_varint": 1
+            }
+          },
+          {
+            "part_id": 35,
+            "name": "NEXT_REQUEST_POLICY",
+            "offset": 98,
+            "length": 5,
+            "truncated": false,
+            "payload_hex_preview": "20e0443a00",
+            "decoded_fields": [
+              {
+                "field": 4,
+                "wire_type": "varint",
+                "value": 8800
+              },
+              {
+                "field": 7,
+                "wire_type": "bytes",
+                "length": 0,
+                "hex": ""
+              }
+            ],
+            "known_annotations": {
+              "backoff_time_ms": 8800
+            }
+          }
+        ]
+      }
+    },
+    {
+      "capture_id": "exp11b_raw_mode_8800ms",
+      "experiment_id": "1499466b5882b9df5b97596d6562269b",
+      "body_id": "b2172122926671838601197350221108904462",
+      "arm": "raw_mode_hex_capture",
+      "trial_seq": 7,
+      "video_id": "Y_I_NOHVwzI",
+      "logged_in": false,
+      "ad_showing": 1,
+      "snackbar_events": 0,
+      "nav_to_playing_ms": 1161.2,
+      "ad_start_ms": null,
+      "content_start_ms": null,
+      "ad_duration_s": null,
+      "sanitization_note": "23-byte ephemeral server event ID (ei) replaced with ASCII placeholder 'REDACTED_EVENT_ID_23CHR' preserving exact 105-byte framing; all protocol tags, varints, scope=4 CONTENT_ADS, Part 67 (0801), Part 35 backoff_time_ms, and 37-byte opaque trailing block bytes are verbatim from live capture.",
+      "sanitized_ump_hex": "395c080510041a520a270881d6b6afa53410e0441a1b0a1752454441435445445f4556454e545f49445f32334348521001122501d1dfcc96b4739c792ab6083aa20b0e10da0ed22876d1ed48bd24464eb291d7c704b26bf828022001280243020801230520e0443a00",
+      "decoded_ump": {
+        "total_bytes": 105,
+        "part_count": 3,
+        "state_classification": "GATED_BACKOFF",
+        "has_media": false,
+        "backoff_time_ms": 8800,
+        "parts": [
+          {
+            "part_id": 57,
+            "name": "SABR_CONTEXT_UPDATE",
+            "offset": 0,
+            "length": 92,
+            "truncated": false,
+            "payload_hex_preview": "080510041a520a270881d6b6afa53410e0441a1b0a1752454441435445445f45",
+            "decoded_fields": [
+              {
+                "field": 1,
+                "wire_type": "varint",
+                "value": 5
+              },
+              {
+                "field": 2,
+                "wire_type": "varint",
+                "value": 4
+              },
+              {
+                "field": 3,
+                "wire_type": "bytes",
+                "length": 82,
+                "hex": "0a270881d6b6afa53410e0441a1b0a1752454441435445445f4556454e545f49445f32334348521001122501d1dfcc96b4739c792ab6083aa20b0e10da0ed22876d1ed48bd24464eb291d7c704b26bf82802",
+                "nested_fields": [
+                  {
+                    "field": 1,
+                    "wire_type": "bytes",
+                    "length": 39,
+                    "hex": "0881d6b6afa53410e0441a1b0a1752454441435445445f4556454e545f49445f32334348521001",
+                    "nested_fields": [
+                      {
+                        "field": 1,
+                        "wire_type": "varint",
+                        "value": 1796737968897
+                      },
+                      {
+                        "field": 2,
+                        "wire_type": "varint",
+                        "value": 8800
+                      },
+                      {
+                        "field": 3,
+                        "wire_type": "bytes",
+                        "length": 27,
+                        "hex": "0a1752454441435445445f4556454e545f49445f32334348521001",
+                        "nested_fields": [
+                          {
+                            "field": 1,
+                            "wire_type": "bytes",
+                            "length": 23,
+                            "hex": "52454441435445445f4556454e545f49445f3233434852",
+                            "ascii": "REDACTED_EVENT_ID_23CHR"
+                          },
+                          {
+                            "field": 2,
+                            "wire_type": "varint",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": 2,
+                    "wire_type": "bytes",
+                    "length": 37,
+                    "hex": "01d1dfcc96b4739c792ab6083aa20b0e10da0ed22876d1ed48bd24464eb291d7c704b26bf8"
+                  },
+                  {
+                    "field": 5,
+                    "wire_type": "varint",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "field": 4,
+                "wire_type": "varint",
+                "value": 1
+              },
+              {
+                "field": 5,
+                "wire_type": "varint",
+                "value": 2
+              }
+            ],
+            "known_annotations": {
+              "context_type": 5,
+              "scope_raw": 4,
+              "scope_name": "CONTENT_ADS",
+              "context_payload_fields": {
+                "timestamp_ms": 1796737968897,
+                "duration_ms": 8800,
+                "event_id_ascii": "REDACTED_EVENT_ID_23CHR"
+              },
+              "trailing_37b_block_structural": {
+                "total_bytes": 37,
+                "leading_byte_hex": "01",
+                "next_4_bytes_hex": "d1dfcc96",
+                "remaining_32_bytes_hex": "b4739c792ab6083aa20b0e10da0ed22876d1ed48bd24464eb291d7c704b26bf8",
+                "cryptographic_status": "unverified_opaque_block_structural_observation_only"
+              },
+              "send_by_default": true,
+              "write_policy": 2
+            }
+          },
+          {
+            "part_id": 67,
+            "name": "SNACKBAR_MESSAGE",
+            "offset": 94,
+            "length": 2,
+            "truncated": false,
+            "payload_hex_preview": "0801",
+            "decoded_fields": [
+              {
+                "field": 1,
+                "wire_type": "varint",
+                "value": 1
+              }
+            ],
+            "known_annotations": {
+              "message_id_varint": 1
+            }
+          },
+          {
+            "part_id": 35,
+            "name": "NEXT_REQUEST_POLICY",
+            "offset": 98,
+            "length": 5,
+            "truncated": false,
+            "payload_hex_preview": "20e0443a00",
+            "decoded_fields": [
+              {
+                "field": 4,
+                "wire_type": "varint",
+                "value": 8800
+              },
+              {
+                "field": 7,
+                "wire_type": "bytes",
+                "length": 0,
+                "hex": ""
+              }
+            ],
+            "known_annotations": {
+              "backoff_time_ms": 8800
+            }
+          }
+        ]
+      }
+    },
+    {
+      "capture_id": "exp13_t1_raw_mode_4000ms_15s_ad",
+      "experiment_id": "c3b840c5219e191ee4e0b58454aebce3",
+      "body_id": "b2172123815741123184444293056897489015",
+      "arm": "raw_mode_ad_duration_probe",
+      "trial_seq": 1,
+      "video_id": "Y_I_NOHVwzI",
+      "logged_in": false,
+      "ad_showing": 1,
+      "snackbar_events": 0,
+      "nav_to_playing_ms": 1620.5,
+      "ad_start_ms": 1694.0,
+      "content_start_ms": null,
+      "ad_duration_s": 15.02,
+      "sanitization_note": "23-byte ephemeral server event ID (ei) replaced with ASCII placeholder 'REDACTED_EVENT_ID_23CHR' preserving exact 105-byte framing; all protocol tags, varints, scope=4 CONTENT_ADS, Part 67 (0801), Part 35 backoff_time_ms, and 37-byte opaque trailing block bytes are verbatim from live capture.",
+      "sanitized_ump_hex": "395c080510041a520a27088c83e3afa53410a01f1a1b0a1752454441435445445f4556454e545f49445f32334348521001122501d1dfcc9644d5e69b116e17ff1877207dfb054168ec4b43221cc839703d5865debf6576cf28022001280243020801230520a01f3a00",
+      "decoded_ump": {
+        "total_bytes": 105,
+        "part_count": 3,
+        "state_classification": "GATED_BACKOFF",
+        "has_media": false,
+        "backoff_time_ms": 4000,
+        "parts": [
+          {
+            "part_id": 57,
+            "name": "SABR_CONTEXT_UPDATE",
+            "offset": 0,
+            "length": 92,
+            "truncated": false,
+            "payload_hex_preview": "080510041a520a27088c83e3afa53410a01f1a1b0a1752454441435445445f45",
+            "decoded_fields": [
+              {
+                "field": 1,
+                "wire_type": "varint",
+                "value": 5
+              },
+              {
+                "field": 2,
+                "wire_type": "varint",
+                "value": 4
+              },
+              {
+                "field": 3,
+                "wire_type": "bytes",
+                "length": 82,
+                "hex": "0a27088c83e3afa53410a01f1a1b0a1752454441435445445f4556454e545f49445f32334348521001122501d1dfcc9644d5e69b116e17ff1877207dfb054168ec4b43221cc839703d5865debf6576cf2802",
+                "nested_fields": [
+                  {
+                    "field": 1,
+                    "wire_type": "bytes",
+                    "length": 39,
+                    "hex": "088c83e3afa53410a01f1a1b0a1752454441435445445f4556454e545f49445f32334348521001",
+                    "nested_fields": [
+                      {
+                        "field": 1,
+                        "wire_type": "varint",
+                        "value": 1796738695564
+                      },
+                      {
+                        "field": 2,
+                        "wire_type": "varint",
+                        "value": 4000
+                      },
+                      {
+                        "field": 3,
+                        "wire_type": "bytes",
+                        "length": 27,
+                        "hex": "0a1752454441435445445f4556454e545f49445f32334348521001",
+                        "nested_fields": [
+                          {
+                            "field": 1,
+                            "wire_type": "bytes",
+                            "length": 23,
+                            "hex": "52454441435445445f4556454e545f49445f3233434852",
+                            "ascii": "REDACTED_EVENT_ID_23CHR"
+                          },
+                          {
+                            "field": 2,
+                            "wire_type": "varint",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": 2,
+                    "wire_type": "bytes",
+                    "length": 37,
+                    "hex": "01d1dfcc9644d5e69b116e17ff1877207dfb054168ec4b43221cc839703d5865debf6576cf"
+                  },
+                  {
+                    "field": 5,
+                    "wire_type": "varint",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "field": 4,
+                "wire_type": "varint",
+                "value": 1
+              },
+              {
+                "field": 5,
+                "wire_type": "varint",
+                "value": 2
+              }
+            ],
+            "known_annotations": {
+              "context_type": 5,
+              "scope_raw": 4,
+              "scope_name": "CONTENT_ADS",
+              "context_payload_fields": {
+                "timestamp_ms": 1796738695564,
+                "duration_ms": 4000,
+                "event_id_ascii": "REDACTED_EVENT_ID_23CHR"
+              },
+              "trailing_37b_block_structural": {
+                "total_bytes": 37,
+                "leading_byte_hex": "01",
+                "next_4_bytes_hex": "d1dfcc96",
+                "remaining_32_bytes_hex": "44d5e69b116e17ff1877207dfb054168ec4b43221cc839703d5865debf6576cf",
+                "cryptographic_status": "unverified_opaque_block_structural_observation_only"
+              },
+              "send_by_default": true,
+              "write_policy": 2
+            }
+          },
+          {
+            "part_id": 67,
+            "name": "SNACKBAR_MESSAGE",
+            "offset": 94,
+            "length": 2,
+            "truncated": false,
+            "payload_hex_preview": "0801",
+            "decoded_fields": [
+              {
+                "field": 1,
+                "wire_type": "varint",
+                "value": 1
+              }
+            ],
+            "known_annotations": {
+              "message_id_varint": 1
+            }
+          },
+          {
+            "part_id": 35,
+            "name": "NEXT_REQUEST_POLICY",
+            "offset": 98,
+            "length": 5,
+            "truncated": false,
+            "payload_hex_preview": "20a01f3a00",
+            "decoded_fields": [
+              {
+                "field": 4,
+                "wire_type": "varint",
+                "value": 4000
+              },
+              {
+                "field": 7,
+                "wire_type": "bytes",
+                "length": 0,
+                "hex": ""
+              }
+            ],
+            "known_annotations": {
+              "backoff_time_ms": 4000
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "decoded_summary_only_captures": [
+    {
+      "capture_id": "exp14_t2_raw_mode_12000ms_15s_nonskippable_ad",
+      "experiment_id": "dc2c5b7e0546b5a80dfd03f6dfd143d2",
+      "nav_id": "nav55",
+      "blob_id": "b2172127785200729981230287151189350295",
+      "video_id": "Y_I_NOHVwzI",
+      "mode": "raw_mode",
+      "logged_in": false,
+      "epoch_ms": 1796741974720,
+      "ad_finish_content_resume_epoch_ms": 1796741990106,
+      "ad_duration_s": 15.06,
+      "ad_skippable": false,
+      "raw_hex_archived": false,
+      "provenance_note": "Extracted from qa-research.db blobs.meta_json.binary_summary; raw UMP payload bytes were not persisted on disk (byte_len = 0).",
+      "binary_summary": {
+        "byte_length": 105,
+        "control_bytes": 97,
+        "control_parts": {
+          "NEXT_REQUEST_POLICY": 1,
+          "SABR_CONTEXT_UPDATE": 1
+        },
+        "next_request_policy": {
+          "backoff_time_ms": 12000
+        }
+      }
+    },
+    {
+      "capture_id": "exp15_t2_raw_mode_4000ms_30s_skippable_ad",
+      "experiment_id": "64c4971530acf4c6b38e71bd4f604018",
+      "nav_id": "nav60",
+      "blob_id": "b2172128088876174955616982465692795601",
+      "video_id": "dQw4w9WgXcQ",
+      "mode": "raw_mode",
+      "logged_in": false,
+      "epoch_ms": 1796742222741,
+      "elapsed_from_nav55_ad_end_s": 232.64,
+      "ad_duration_s": 30.06,
+      "ad_skippable": true,
+      "observed_skip_ready_s": 5.2,
+      "raw_hex_archived": false,
+      "provenance_note": "Extracted from qa-research.db blobs.meta_json.binary_summary; raw UMP payload bytes were not persisted on disk (byte_len = 0).",
+      "binary_summary": {
+        "byte_length": 105,
+        "control_bytes": 97,
+        "control_parts": {
+          "NEXT_REQUEST_POLICY": 1,
+          "SABR_CONTEXT_UPDATE": 1
+        },
+        "next_request_policy": {
+          "backoff_time_ms": 4000
+        }
+      }
+    }
+  ]
+}

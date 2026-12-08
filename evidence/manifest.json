@@ -1,0 +1,262 @@
+{
+  "schema_version": "2.1.3",
+  "study_date_utc": "2026-12-08",
+  "provenance": {
+    "pkg_version": "1.0.5",
+    "webview2_runtime_version": "158.0.4370.61",
+    "phase1_logged_in_build_id": "45e127ea21f4-clean-1796730073",
+    "phase2_logged_out_and_same_build_li_build_id": "6e5147d210a9-clean-1796735981",
+    "filter_set_version_sha256_exp1_13": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a",
+    "filter_set_version_sha256_exp14_16": "5c89920611b75364bc67dbc5a2a5cdab6c026f615229bc4d92737453bcf82e3d"
+  },
+  "counts": {
+    "total_experiments": 16,
+    "total_trials": 110,
+    "logged_in_trials": 49,
+    "logged_out_trials": 61,
+    "per_trial_logged": 102,
+    "arm_median_only": 8
+  },
+  "experiments": [
+    {
+      "exp_num": 1,
+      "experiment_id": "afe7501c5697fbc72ed0af20b75d2445",
+      "label": "Exp1_LayerAblation_LoggedIn",
+      "logged_in": true,
+      "visibility_confounded": false,
+      "build_id": "45e127ea21f4-clean-1796730073",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 2,
+      "experiment_id": "689bd4c11e0ff866413245ce05580f0d",
+      "label": "Exp2_SnackbarGate_LoggedIn",
+      "logged_in": true,
+      "visibility_confounded": false,
+      "build_id": "45e127ea21f4-clean-1796730073",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 3,
+      "experiment_id": "946c05e7d26fd79c9d49aed0ff8733ef",
+      "label": "Exp3_ProtobufParamsComparison_LoggedIn",
+      "logged_in": true,
+      "visibility_confounded": false,
+      "build_id": "45e127ea21f4-clean-1796730073",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 4,
+      "experiment_id": "6add73107dea1dd7909f55cd1fe08c7a",
+      "label": "Exp4_FiveVideo_4Quadrant_LoggedIn",
+      "logged_in": true,
+      "visibility_confounded": false,
+      "build_id": "45e127ea21f4-clean-1796730073",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 5,
+      "experiment_id": "7b2c77e074b591b49360c2b6fddefd37",
+      "label": "Exp5_ColdReload_PlayerAPI_LoggedIn",
+      "logged_in": true,
+      "visibility_confounded": false,
+      "build_id": "45e127ea21f4-clean-1796730073",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 6,
+      "experiment_id": "3240a8d4dcea93adbd85417cbba93c22",
+      "label": "Exp6_ColdReload_GetWatchRenav_LoggedIn",
+      "logged_in": true,
+      "visibility_confounded": false,
+      "build_id": "45e127ea21f4-clean-1796730073",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 7,
+      "experiment_id": "a2abcf865dbf029df0294563835ad487",
+      "label": "Exp7_FiveVideo_4Quadrant_LoggedOut",
+      "logged_in": false,
+      "visibility_confounded": true,
+      "build_id": "6e5147d210a9-clean-1796735981",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 8,
+      "experiment_id": "36167d54da132c867810e15d21b12099",
+      "label": "Exp8_RawMode_105B_UMP_LoggedOut",
+      "logged_in": false,
+      "visibility_confounded": false,
+      "build_id": "6e5147d210a9-clean-1796735981",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 9,
+      "experiment_id": "81c1115609d15e4610e4f902bcd40e03",
+      "label": "Exp9_LongVideo_Midroll_LoggedOut",
+      "logged_in": false,
+      "visibility_confounded": false,
+      "build_id": "6e5147d210a9-clean-1796735981",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 10,
+      "experiment_id": "a3ca0766117cf315009c210bc3acc2da",
+      "label": "Exp10_Consecutive10x_Stress_LoggedOut",
+      "logged_in": false,
+      "visibility_confounded": false,
+      "build_id": "6e5147d210a9-clean-1796735981",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 11,
+      "experiment_id": "2e60023119fac1f5e762b276b01f6d7c",
+      "label": "Exp11_UMP105B_WireDecode_And_BackoffEscalation_LoggedOut",
+      "logged_in": false,
+      "visibility_confounded": false,
+      "build_id": "6e5147d210a9-clean-1796735981",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 12,
+      "experiment_id": "f0afacb9b0c02de613a175ef79b0756f",
+      "label": "Exp12_ColdReload_URL_pp_eAFgAQ_LowerBound_LoggedOut",
+      "logged_in": false,
+      "visibility_confounded": false,
+      "build_id": "6e5147d210a9-clean-1796735981",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 13,
+      "experiment_id": "c3b840c5219e191ee4e0b58454aebce3",
+      "label": "Exp13_RawMode_AdDuration_vs_Backoff_And_ContentStart_LoggedOut",
+      "logged_in": false,
+      "visibility_confounded": false,
+      "build_id": "6e5147d210a9-clean-1796735981",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 14,
+      "experiment_id": "02c992fe595b2b1db2533dd07369bc2c+dc2c5b7e0546b5a80dfd03f6dfd143d2+6b2d0e01687d840b4077b6151b1a1bf4",
+      "label": "Exp14_FrequencyCap_Causality_And_Cooldown_LoggedOut",
+      "logged_in": false,
+      "visibility_confounded": false,
+      "build_id": "6e5147d210a9-clean-1796735981",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 15,
+      "experiment_id": "a70089aa7948090fa170aa41ea543edd+64c4971530acf4c6b38e71bd4f604018",
+      "label": "Exp15_AdDuration_SkipReady_And_CrossVideoCooldown_LoggedOut",
+      "logged_in": false,
+      "visibility_confounded": false,
+      "build_id": "6e5147d210a9-clean-1796735981",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    },
+    {
+      "exp_num": 16,
+      "experiment_id": "664d013e8d82db5fe573d8fd2122c6b4+924e9cb0ba8b5d747a3f79889cb405fa",
+      "label": "Exp16_SameBuild_LoggedIn_Parity_Verification",
+      "logged_in": true,
+      "visibility_confounded": false,
+      "build_id": "6e5147d210a9-clean-1796735981",
+      "filter_set_sha256": "60118671c00c1417ddcdb3d9f0433a9e9cbda7f98dcd64f316727b83a1ac5f3a"
+    }
+  ],
+  "sanitized_ump_captures": [
+    "exp11_t1_baseline_4000ms",
+    "exp11_t2_baseline_8800ms",
+    "exp11b_raw_mode_8800ms",
+    "exp13_t1_raw_mode_4000ms_15s_ad"
+  ],
+  "files": {
+    "CHANGELOG.md": {
+      "bytes": 8520,
+      "sha256": "42e5c4571a30672a7e47894d24be4dbb321090657cd24c32ceed2eb7ce4678b6"
+    },
+    "LIMITATIONS.md": {
+      "bytes": 5911,
+      "sha256": "a2cb9ff651d1bbe81e1da5a51353e806d7c782e5c4ee7f35d3e360d6db1075ed"
+    },
+    "METHODOLOGY.md": {
+      "bytes": 5391,
+      "sha256": "12d46b13ef9f2a08cfb78a52ed23c7cd026aafd4e857b02929556312e3a4caa8"
+    },
+    "PAPER.md": {
+      "bytes": 25534,
+      "sha256": "8c4dd05e15a13a6bf24e8436517ce3d99af399ad0ecd0e2b1e6a582a1d08a97a"
+    },
+    "README.ja.md": {
+      "bytes": 17623,
+      "sha256": "415a76499cc8bd5f5e6d05720e23eaf83e62f7cc7edee3cf904a79c2e72307dd"
+    },
+    "README.md": {
+      "bytes": 15173,
+      "sha256": "4b3c0fa734bc5ab2261f4b6bcc08d08676c43dbf4221a70ee3feb4fef4a3c560"
+    },
+    "RELATED_WORK.md": {
+      "bytes": 9089,
+      "sha256": "64d2e2ca80dbdc182db50565b15f9f65f73b234c5f1c99da71c1fa9daae67dd8"
+    },
+    "REPRODUCIBILITY.md": {
+      "bytes": 3966,
+      "sha256": "f90ec981ebe13e80f5b9a1cbced6526e23e5565342fb87413d2327e1243a5544"
+    },
+    "RESULTS.md": {
+      "bytes": 9110,
+      "sha256": "2cdfc6ee0b8b7abe28321d1cf294ab5c32c95e1b3201f92ade7b4687c7f99c03"
+    },
+    "ZEUS_QA_METHODOLOGY.md": {
+      "bytes": 9964,
+      "sha256": "86fdf17eccd98e737ad7266f7e9f9ca9883eb7ec3563fbc52c2c53d43b53f4c0"
+    },
+    "data/gpt_handoff_summary_sanitized.json": {
+      "bytes": 8308,
+      "sha256": "28298ecdc9d4493a818c0b4ec519edb741ccc22ea97e14399824ec9b264ae8b7"
+    },
+    "data/statistical_summary.json": {
+      "bytes": 9679,
+      "sha256": "18768a52803045e56047a40ddef9d382d8749363c2497b819aa0b88a72cb1213"
+    },
+    "data/trials_anonymized.json": {
+      "bytes": 63535,
+      "sha256": "f799ff4597963a9f4d345341ef1b10469f266592f152981f462222742588631b"
+    },
+    "data/ump_captures_sanitized.json": {
+      "bytes": 28125,
+      "sha256": "143128bb0eedad7ee70c6f336eea3a16ed288d4a38c98d8119a2eaa5cae17ccb"
+    },
+    "figures/fig1_layer_ablation_and_snackbar_gate.png": {
+      "bytes": 315983,
+      "sha256": "4028fd3297f8ead6e66f7d1af5ae8f8c754a2fa5458d5efef6ffda3cc5069d1a"
+    },
+    "figures/fig2_eafg_logged_in_vs_logged_out.png": {
+      "bytes": 231686,
+      "sha256": "bcb37f9d19b9b3447c8d2fc5ec950f2999376ff81cca4922620e83a305385228"
+    },
+    "figures/fig3_four_quadrant_and_midroll.png": {
+      "bytes": 297301,
+      "sha256": "97fbe9e68371823a90fd9af49c6816e2f2ba319f064c48b33dba33c859e866f8"
+    },
+    "figures/fig4_stress_and_cold_reload.png": {
+      "bytes": 362470,
+      "sha256": "6ebd8771b0341a30f19d87ad29d45163ec2fc1280b589562546e42b083132b6d"
+    },
+    "figures/fig5_ump105b_escalation_and_cold_lower_bound.png": {
+      "bytes": 402914,
+      "sha256": "96e60b8e2afb8ff736d82af1e7f174eeefd48cf25eed474500e030f6921434e5"
+    },
+    "scripts/analyze_results.py": {
+      "bytes": 35705,
+      "sha256": "45b886fc7321c3c7756dc37285ccd6d42ebb2eae147c4ee8bab326853f616cc6"
+    },
+    "scripts/ump_independent_decoder.py": {
+      "bytes": 17859,
+      "sha256": "f6e35ef38047f634b29a7c17d053dd0a63e9f918db38a9243980bbe4ff5d305a"
+    }
+  },
+  "decoded_summary_only_ump_captures": [
+    "exp14_t2_raw_mode_12000ms_15s_nonskippable_ad",
+    "exp15_t2_raw_mode_4000ms_30s_skippable_ad"
+  ]
+}

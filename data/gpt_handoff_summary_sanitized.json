@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "sanitization_note": "Sanitized public summary of the GPT prior-investigation handoff record. All local filesystem paths, personal identifiers, session cookies, and private tokens have been removed.",
+  "phase": "GPT Prior-Investigation Phase (Pre-Neon Handoff)",
+  "timeframe_utc": {
+    "created": "2026-12-03T09:38:43.890Z",
+    "last_modified": "2026-12-07T07:10:40.443Z"
+  },
+  "record_counts": {
+    "observation_records": 130,
+    "observation_id_range": "O1-O130",
+    "note_on_observation_records": "O1-O130 are chronological observation and instrumentation-audit records, NOT 130 independent experiments.",
+    "hypotheses_total": 15,
+    "hypotheses_id_range": "H1-H15",
+    "hypotheses_rejected": 10,
+    "hypotheses_not_supported_by_control": 1,
+    "hypotheses_confirmed": 1,
+    "hypotheses_open_or_candidate": 3,
+    "note_on_sqlite_overlap": "Three additional refuted hypotheses in the Zeus SQLite ledger (initial-detach-implies-irreversible-media-failure, invariant-proximate-observed-timeout, playback-cancellation-after-unplayable-universal) originate from O110/O111/O122-O123 of this phase and are NOT double-counted against H1-H15."
+  },
+  "hypotheses": {
+    "rejected": [
+      {
+        "id": "H1",
+        "status": "rejected_as_general_explanation",
+        "evidence_ids": ["O3", "O4", "O5", "O15"],
+        "summary": "WebView2 is inherently too slow or cannot decode YouTube video cleanly."
+      },
+      {
+        "id": "H2",
+        "status": "rejected",
+        "evidence_ids": ["O4"],
+        "summary": "Normal ad filtering always causes Slow playback or failure."
+      },
+      {
+        "id": "H3",
+        "status": "rejected_as_sole_necessary_cause",
+        "evidence_ids": ["O6", "O8"],
+        "summary": "Network-layer filtering alone is necessary for playback failure."
+      },
+      {
+        "id": "H4",
+        "status": "rejected_as_inference",
+        "evidence_ids": ["O7"],
+        "summary": "The media_role diagnostic label alone proves main-content false-positive blocking."
+      },
+      {
+        "id": "H5",
+        "status": "rejected_for_captured_cases",
+        "evidence_ids": ["O1"],
+        "summary": "Generic playback error is fabricated purely in local UI without server-side involvement."
+      },
+      {
+        "id": "H9",
+        "status": "rejected_as_general_explanation",
+        "evidence_ids": ["O13"],
+        "summary": "Total HTTP 403 or CDP network failure count determines playback failure."
+      },
+      {
+        "id": "H10",
+        "status": "rejected_as_necessary_cause",
+        "evidence_ids": ["O14"],
+        "summary": "Benchmark-specific instrumentation is necessary to trigger playback failure."
+      },
+      {
+        "id": "H11",
+        "status": "rejected_as_simple_explanation",
+        "evidence_ids": ["O14"],
+        "summary": "Ordinary browser HTTP cache alone causes direct-load playback failure."
+      },
+      {
+        "id": "H12",
+        "status": "rejected_for_compared_runs",
+        "evidence_ids": ["O15", "O16", "O17"],
+        "summary": "Slow start primarily reflects long CDN TTFB or slow transfer of substantial media."
+      },
+      {
+        "id": "H15",
+        "status": "rejected",
+        "evidence_ids": ["O25"],
+        "summary": "Complete inability to play occurs exclusively during initial full document load (observed once during SPA navigation)."
+      }
+    ],
+    "not_supported_by_control": [
+      {
+        "id": "H14",
+        "status": "not_supported_by_matched_spa_control",
+        "evidence_ids": ["O21"],
+        "summary": "Active network filtering at the instant of a slow SPA transition is necessary for the ~4.1s gap.",
+        "caveat": "A raw SPA override cannot undo prior document-start script injection or existing session state."
+      }
+    ],
+    "confirmed": [
+      {
+        "id": "H13",
+        "status": "confirmed_server_directed_wait_for_observed_slow_cases",
+        "evidence_ids": ["O16", "O17", "O18", "O27"],
+        "summary": "Zeus slow playback traces reflect server-issued media backoff (105B UMP, 4000 ms) rather than local decoding or CDN slowness."
+      }
+    ],
+    "open_or_candidate": [
+      {
+        "id": "H6",
+        "status": "candidate_not_confirmed",
+        "evidence_ids": ["O6", "O10", "O11"],
+        "summary": "Document-start intervention contributes to browser compatibility issues."
+      },
+      {
+        "id": "H7",
+        "status": "unknown",
+        "evidence_ids": ["O1", "O3", "O15"],
+        "summary": "Slow playback and initial playback failure share a single root cause."
+      },
+      {
+        "id": "H8",
+        "status": "source_risk_not_reproduced",
+        "evidence_ids": ["O12"],
+        "summary": "A/B scriptlet arm state reliability risk due to unchecked removal error (later confirmed as harness audit item in O100/O104 and fixed in O108)."
+      }
+    ]
+  },
+  "substantive_research_findings_o43_o130": [
+    {
+      "evidence_ids": ["O56", "O57"],
+      "finding": "Unblocked raw_mode also receives 105B UMP 4000 ms backoff responses while playing a real ad followed by main content."
+    },
+    {
+      "evidence_ids": ["O74", "O75"],
+      "finding": "A later UNPLAYABLE response cannot chronologically cause an earlier wait or detach; 4000 ms backoff is response-specific rather than a global network lock."
+    },
+    {
+      "evidence_ids": ["O83", "O84", "O87-O95"],
+      "finding": "Initial ms_2/ms_3 detach_src calls via same-origin stopVideo/cancelPlayback precede the UNPLAYABLE request by 8-15 ms."
+    },
+    {
+      "evidence_ids": ["O111"],
+      "finding": "No invariant >=250 ms timer timeout immediately precedes detach_src."
+    },
+    {
+      "evidence_ids": ["O120", "O121"],
+      "finding": "Repeated ms_2/ms_3 detaches were traced to an injected 250 ms watch() interval matching the player-marker script."
+    },
+    {
+      "evidence_ids": ["O122", "O123"],
+      "finding": "Post-detach playing events in O93/O98 belonged to a subsequent SPA navigation (spa_nav_seq=2 / ms_4), not recovery of the detached streams s1-s3."
+    },
+    {
+      "evidence_ids": ["O128", "O129"],
+      "finding": "Background tab (visibilityState=hidden) stall is a distinct visibility-conditioned phenotype separate from foreground SABR backoff."
+    },
+    {
+      "evidence_ids": ["O130"],
+      "finding": "First ms_1 detach stack was recovered cleanly, pointing to same-origin base.js stopVideo/cancelPlayback."
+    }
+  ],
+  "harness_quality_audits_o43_o130_non_youtube": [
+    {
+      "evidence_ids": ["O45"],
+      "issue": "Integral-float epoch_ms precision loss in native telemetry."
+    },
+    {
+      "evidence_ids": ["O47", "O51"],
+      "issue": "120-row and 64-row pinned ring buffer eviction caused by partial-event floods."
+    },
+    {
+      "evidence_ids": ["O58", "O59", "O61"],
+      "issue": "Proxy ownKeys trap and Promise unhandledRejection observer interference (fixed in O61)."
+    },
+    {
+      "evidence_ids": ["O60", "O68"],
+      "issue": "Hot-path JS stack extraction overhead during high-frequency MSE events."
+    },
+    {
+      "evidence_ids": ["O67", "O69", "O70"],
+      "issue": "new.target and Error.prototype.name getter interference (fixed in O70)."
+    },
+    {
+      "evidence_ids": ["O76", "O77", "O78", "O79"],
+      "issue": "Multi-player MSE stream misattribution and Response.arrayBuffer Promise interference (fixed in O79)."
+    },
+    {
+      "evidence_ids": ["O101", "O102", "O103"],
+      "issue": "String.prototype.split and RegExp.prototype.exec side effects from instrumentation hooks (fixed in O103)."
+    },
+    {
+      "evidence_ids": ["O100", "O104", "O108"],
+      "issue": "RemoveScriptToExecuteOnDocumentCreated unchecked HRESULT on WebView2 arm cleanup (fixed in O108)."
+    },
+    {
+      "evidence_ids": ["O114-O119"],
+      "issue": "Async causality ring buffer and CDP stack depth configuration fixes."
+    },
+    {
+      "evidence_ids": ["O124-O127"],
+      "issue": "Newest-first 48 KiB stack stripping truncation resolved in D5."
+    }
+  ],
+  "external_references_recorded": [
+    "https://github.com/brave/brave-browser/issues/56550",
+    "https://github.com/uBlockOrigin/uAssets/issues/30158",
+    "https://github.com/AdguardTeam/AdguardBrowserExtension/issues/3247"
+  ]
+}

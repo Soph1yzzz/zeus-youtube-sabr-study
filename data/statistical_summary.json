@@ -1,0 +1,385 @@
+{
+  "dataset_counts": {
+    "total_experiments": 16,
+    "total_trials": 110,
+    "logged_in_trials": 49,
+    "logged_out_trials": 61
+  },
+  "four_quadrant_pooled_spa_exp4_exp7": {
+    "scope_note": "Strictly scoped to Exp 4 + Exp 7 (no active post-ad frequency cap). Does not include Exp 9 where post-ad frequency cap suppressed runtime pre-roll allocation despite static adPlacements=23.",
+    "total_trials": 30,
+    "exhaustive_partition_rule": "Slow/Snackbar: startup_ms >= 3500 OR snackbar_events >= 1; Fast/No-Snackbar: startup_ms < 3500 AND snackbar_events == 0",
+    "intermediate_2500_to_3500_count": 0,
+    "contingency_table": {
+      "ad_placements_ge_1_and_slow": 9,
+      "ad_placements_ge_1_and_fast": 0,
+      "ad_placements_0_and_slow": 0,
+      "ad_placements_0_and_fast": 21
+    },
+    "counterexamples": 0,
+    "fisher_exact_p": 6.989512236888548e-08
+  },
+  "monetized_videos_pooled": {
+    "baseline": {
+      "n": 9,
+      "median": 5098.0,
+      "iqr": 268.0,
+      "q25": 5022.0,
+      "q75": 5290.0,
+      "mean": 5228.67,
+      "sd": 321.12,
+      "min": 4924.0,
+      "max": 5759.0,
+      "ci95_median": [
+        4946.0,
+        5743.0
+      ]
+    },
+    "eafg": {
+      "n": 9,
+      "median": 1272.0,
+      "iqr": 352.0,
+      "q25": 1135.0,
+      "q75": 1487.0,
+      "mean": 1350.56,
+      "sd": 354.1,
+      "min": 908.0,
+      "max": 1966.0,
+      "ci95_median": [
+        957.0,
+        1752.0
+      ]
+    },
+    "median_reduction_ms": 3826.0,
+    "median_reduction_pct": 75.05,
+    "mann_whitney_u": 81.0,
+    "mann_whitney_p": 0.00041229480206169127,
+    "permutation_p": 0.0035996400359964
+  },
+  "cluster_aware_video_session_analysis": {
+    "clusters_count": 6,
+    "unique_monetized_videos": 3,
+    "pairs": [
+      {
+        "session": "logged_in",
+        "video_id": "Y_I_NOHVwzI",
+        "baseline_median_ms": 5023.0,
+        "eafg_median_ms": 908.0,
+        "delta_ms": -4115.0
+      },
+      {
+        "session": "logged_in",
+        "video_id": "PE_iyDsY5xM",
+        "baseline_median_ms": 4946.0,
+        "eafg_median_ms": 1196.0,
+        "delta_ms": -3750.0
+      },
+      {
+        "session": "logged_in",
+        "video_id": "dQw4w9WgXcQ",
+        "baseline_median_ms": 5022.0,
+        "eafg_median_ms": 1487.0,
+        "delta_ms": -3535.0
+      },
+      {
+        "session": "logged_out",
+        "video_id": "Y_I_NOHVwzI",
+        "baseline_median_ms": 5107.0,
+        "eafg_median_ms": 1354.5,
+        "delta_ms": -3752.5
+      },
+      {
+        "session": "logged_out",
+        "video_id": "PE_iyDsY5xM",
+        "baseline_median_ms": 5498.0,
+        "eafg_median_ms": 1619.0,
+        "delta_ms": -3879.0
+      },
+      {
+        "session": "logged_out",
+        "video_id": "dQw4w9WgXcQ",
+        "baseline_median_ms": 5428.5,
+        "eafg_median_ms": 1308.5,
+        "delta_ms": -4120.0
+      }
+    ],
+    "median_cluster_delta_ms": -3815.75,
+    "cluster_bootstrap_ci95_delta_ms": [
+      -4117.5,
+      -3642.5
+    ],
+    "paired_wilcoxon_statistic": 0.0,
+    "paired_wilcoxon_p": 0.03125,
+    "note": "Exact two-sided Wilcoxon signed-rank minimum p for 6 non-zero identically signed pairs is 0.03125 (2/64)."
+  },
+  "monetized_videos_logged_out": {
+    "baseline": {
+      "n": 6,
+      "median": 5271.5,
+      "iqr": 493.0,
+      "q25": 5136.75,
+      "q75": 5629.75,
+      "mean": 5344.5,
+      "sd": 340.45,
+      "min": 4924.0,
+      "max": 5759.0,
+      "ci95_median": [
+        5011.0,
+        5751.0
+      ]
+    },
+    "eafg": {
+      "n": 6,
+      "median": 1377.0,
+      "iqr": 515.25,
+      "q25": 1169.25,
+      "q75": 1684.5,
+      "mean": 1427.33,
+      "sd": 381.93,
+      "min": 957.0,
+      "max": 1966.0,
+      "ci95_median": [
+        1046.0,
+        1859.0
+      ]
+    },
+    "median_reduction_ms": 3894.5,
+    "mann_whitney_u": 36.0,
+    "mann_whitney_p": 0.0021645021645021645
+  },
+  "monetized_videos_logged_in": {
+    "baseline": {
+      "n": 3,
+      "median": 5022.0,
+      "iqr": 38.5,
+      "q25": 4984.0,
+      "q75": 5022.5,
+      "mean": 4997.0,
+      "sd": 44.17,
+      "min": 4946.0,
+      "max": 5023.0,
+      "ci95_median": [
+        4946.0,
+        5023.0
+      ]
+    },
+    "eafg": {
+      "n": 3,
+      "median": 1196.0,
+      "iqr": 289.5,
+      "q25": 1052.0,
+      "q75": 1341.5,
+      "mean": 1197.0,
+      "sd": 289.5,
+      "min": 908.0,
+      "max": 1487.0,
+      "ci95_median": [
+        908.0,
+        1487.0
+      ]
+    },
+    "median_reduction_ms": 3826.0
+  },
+  "adfree_videos_pooled": {
+    "baseline": {
+      "n": 6,
+      "median": 1275.5,
+      "iqr": 344.75,
+      "q25": 1078.75,
+      "q75": 1423.5,
+      "mean": 1240.33,
+      "sd": 229.78,
+      "min": 919.0,
+      "max": 1486.0,
+      "ci95_median": [
+        983.5,
+        1462.0
+      ]
+    },
+    "eafg": {
+      "n": 6,
+      "median": 1036.5,
+      "iqr": 208.75,
+      "q25": 936.25,
+      "q75": 1145.0,
+      "mean": 1034.5,
+      "sd": 153.03,
+      "min": 831.0,
+      "max": 1219.0,
+      "ci95_median": [
+        883.0,
+        1184.0
+      ]
+    }
+  },
+  "session_comparison_logged_in_vs_logged_out": {
+    "baseline_li_vs_lo_mwu_p": 0.1667,
+    "baseline_median_diff_li_minus_lo_ms": -249.5,
+    "baseline_diff_ci95_ms": [
+      -797.0,
+      11.0
+    ],
+    "eafg_li_vs_lo_mwu_p": 0.5476,
+    "eafg_median_diff_li_minus_lo_ms": -181.0,
+    "eafg_diff_ci95_ms": [
+      -844.0,
+      352.0
+    ],
+    "epistemic_note": "Non-significant p-values (p > 0.05) with small subgroup sizes (n=3 vs n=6) indicate absence of detected difference, NOT formal statistical equivalence."
+  },
+  "exp9_frequency_cap_counterexample": {
+    "baseline_ad_placements_median": 23.0,
+    "eafg_ad_placements_median": 0.0,
+    "baseline_startup_ms": [
+      1020.0,
+      380.0
+    ],
+    "baseline_snackbar_events": [
+      0,
+      0
+    ],
+    "eafg_startup_ms": [
+      542.0,
+      293.0
+    ]
+  },
+  "stress_test_10x": {
+    "startup_ms": {
+      "n": 10,
+      "median": 337.0,
+      "iqr": 122.25,
+      "q25": 254.5,
+      "q75": 376.75,
+      "mean": 365.6,
+      "sd": 157.9,
+      "min": 225.0,
+      "max": 748.0,
+      "ci95_median": [
+        239.0,
+        427.5
+      ]
+    },
+    "playability_ok_rate": 1.0,
+    "ad_placements_zero_rate": 1.0,
+    "snackbar_zero_rate": 1.0,
+    "spearman_seq_vs_latency_r": 0.1273,
+    "spearman_seq_vs_latency_p": 0.7261,
+    "epistemic_note": "10 consecutive trials over ~2 minutes showed no latency trend or playability errors; insufficient to rule out longer-horizon or higher-volume rate limits."
+  },
+  "exp12_cold_reload_url_pp_lower_bound": {
+    "html_adplacements_zero_rate": 1.0,
+    "timed_trials_count": 3,
+    "est_start_ms_min": 1285.0,
+    "est_start_ms_max": 1711.0,
+    "dcl_to_start_delta_ms": [
+      206.0,
+      106.0,
+      81.0
+    ]
+  },
+  "exp13_14_15_ad_duration_and_skippability_vs_backoff": {
+    "observations": [
+      {
+        "source": "Exp13_T1",
+        "video_id": "Y_I_NOHVwzI",
+        "ad_duration_s": 15.02,
+        "is_skippable": true,
+        "skip_ready_video_s": null,
+        "nominal_required_watch_s": 5.0,
+        "backoff_ms": 4000,
+        "backoff_pct_of_total_ad": 26.63,
+        "backoff_pct_of_required_watch": 80.0
+      },
+      {
+        "source": "Exp14_T2",
+        "video_id": "Y_I_NOHVwzI",
+        "ad_duration_s": 15.06,
+        "is_skippable": false,
+        "skip_ready_video_s": null,
+        "nominal_required_watch_s": 15.06,
+        "backoff_ms": 12000,
+        "backoff_pct_of_total_ad": 79.68,
+        "backoff_pct_of_required_watch": 79.68
+      },
+      {
+        "source": "Exp15_T2",
+        "video_id": "dQw4w9WgXcQ",
+        "ad_duration_s": 30.06,
+        "is_skippable": true,
+        "skip_ready_video_s": 5.2,
+        "nominal_required_watch_s": 5.0,
+        "backoff_ms": 4000,
+        "backoff_pct_of_total_ad": 13.31,
+        "backoff_pct_of_required_watch": 80.0
+      }
+    ],
+    "model_comparison_note": "Refutes naive '80% of total ad duration' (15.02 s skippable -> 4,000 ms vs 15.06 s non-skippable -> 12,000 ms; 30.06 s skippable [skip@5.20s] -> 4,000 ms). Supports '~80% of effective required watch time min(total_duration, skip_offset)'."
+  },
+  "exp14_15_frequency_cap_causality": {
+    "pre_ad_baseline_ms": 5154.8,
+    "pre_ad_ump_bytes": 105,
+    "pre_ad_backoff_ms": 4000,
+    "post_ad_same_video_suppressed_elapsed_s": [
+      5.4,
+      46.4,
+      108.7
+    ],
+    "post_ad_same_video_nav_to_playing_ms": [
+      2902.4,
+      1560.3,
+      1428.1
+    ],
+    "post_ad_same_video_html_adplacements_retained": [
+      3,
+      3
+    ],
+    "post_ad_cross_video_suppressed_elapsed_s": 154.5,
+    "post_ad_recurrence_elapsed_s": 232.7,
+    "cooldown_window_observed_s": [
+      154.5,
+      232.7
+    ]
+  },
+  "exp16_same_build_logged_in_parity": {
+    "build_id": "6e5147d210a9-clean-1796735981",
+    "filter_set_version_sha256": "5c89920611b75364bc67dbc5a2a5cdab6c026f615229bc4d92737453bcf82e3d",
+    "reload_baseline_nav_to_playing_ms": [
+      5724.8,
+      5638.2
+    ],
+    "url_pp_html_adplacements": 0,
+    "spa_baseline": {
+      "n": 3,
+      "median": 5335.0,
+      "iqr": 193.0,
+      "q25": 5197.5,
+      "q75": 5390.5,
+      "mean": 5280.33,
+      "sd": 198.72,
+      "min": 5060.0,
+      "max": 5446.0,
+      "ci95_median": [
+        5060.0,
+        5446.0
+      ]
+    },
+    "spa_eafg": {
+      "n": 3,
+      "median": 1032.0,
+      "iqr": 76.5,
+      "q25": 985.0,
+      "q75": 1061.5,
+      "mean": 1020.33,
+      "sd": 77.16,
+      "min": 938.0,
+      "max": 1091.0,
+      "ci95_median": [
+        938.0,
+        1091.0
+      ]
+    },
+    "spa_median_reduction_ms": 4303.0,
+    "spa_median_reduction_pct": 80.66,
+    "spa_mwu_p": 0.1
+  }
+}
