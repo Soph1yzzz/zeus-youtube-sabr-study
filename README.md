@@ -1,4 +1,4 @@
-# Causal Dissection of YouTube SABR/USDAI Startup Delay ("Slow") — A Real-World Case Study of the Zeus AI-Native Browser Research Platform
+# Causal Dissection of YouTube SABR/USDAI Startup Delay — A Real-World Case Study of the Zeus AI-Native Browser Research Platform
 
 [![Version](https://img.shields.io/badge/Version-2.1.3%20(Bilingual%20EN%2FJA)-0F172A)](#repository-structure)
 
@@ -26,7 +26,9 @@ YouTube SABR/USDAI is not only the target protocol under study; it serves as a *
 | **Cross-Model Research Handoff** | **GPT → Neon → GPT (Peer Review)** | Structured state transfer across distinct AI models via SQLite ledger and sanitized handoff logs, directed by the developer |
 | **Independent Reproducibility** | **Stats, 5/5 figures, & UMP decoding** | Zero-hardcode `analyze_results.py`, standalone `ump_independent_decoder.py --self-test`, and SHA-256 `evidence/manifest.json` |
 
-## Why Zeus: Design Philosophy & Technical Differentiation
+## Zeus — A Preview of AI-Native Browser Research
+
+**Zeus Browser is still in development and has not been publicly released.** This study is an early demonstration of what it can already enable: AI agents investigating a complex, live web system through direct observation and controlled experimentation, rather than relying on human-operated diagnostic tools. The broader ambition is to make this workflow available for many other real-world web research problems.
 
 Conventional web browsers are designed primarily for **human information consumption and manual UI interaction**. When researchers or engineers need to investigate opaque client-server protocols, they typically stitch together ad-hoc scripts, external proxies, DevTools exports, and separate notebooks.
 
