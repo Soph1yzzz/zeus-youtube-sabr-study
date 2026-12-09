@@ -1,7 +1,7 @@
 # Causal Dissection of YouTube SABR/USDAI Ad-Slot Startup Delay ("Slow") Under Client-Side Ad Blocking
 
 **Version**: 2.1.0 (Minor Revision — Targeted Follow-Up Verification)  
-**Author**: Takuto (Zeus Browser Research)  
+**Author**: Soph1yzzz (Zeus Browser Research)  
 **Study Date**: 2026-12-08 (UTC)  
 **Environment**: Zeus Browser (Zephium/Chromium, `pkg_version 1.0.5`, WebView2 `158.0.4370.61`) Native QA Bridge v2, `gl=JP`, `hl=ja`  
 **Build & Filter Provenance**:
