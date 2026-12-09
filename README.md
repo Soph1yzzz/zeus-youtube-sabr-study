@@ -10,7 +10,7 @@
 This repository presents **two independent contributions** demonstrated together in a single, reproducible portfolio:
 
 1. **Protocol-Level Domain Contribution**: An experimental dissection of why YouTube's Server-Adaptive Bitrate (SABR/USDAI) playback pipeline triggers a 4–12 second startup hold (*"Experiencing interruptions? Find out why"*) under client-side ad blocking, resolved into a three-layer causal model across 16 controlled experiments ($N = 110$ trials, `gl=JP`, `hl=ja`, `2026-12-08`).
-2. **Systems & Platform Contribution**: A real-world demonstration of **[Zeus Browser (Native QA Bridge)](ZEUS_QA_METHODOLOGY.md)**—an AI-native browser research environment designed and built by the developer (Takuto)—showing how giving AI agents direct, closed-loop observability and experimental control over a live browser enables end-to-end empirical systems research.
+2. **Systems & Platform Contribution**: A real-world demonstration of **[Zeus Browser (Native QA Bridge)](ZEUS_QA_METHODOLOGY.md)**—an AI-native browser research environment designed and built by the developer—showing how giving AI agents direct, closed-loop observability and experimental control over a live browser enables end-to-end empirical systems research.
 
 YouTube SABR/USDAI is not only the target protocol under study; it serves as a **live, adversarial, production-scale case study** validating Zeus as a practical research platform.
 
